@@ -42,10 +42,31 @@ python3 main.py
 
 ## Flujo de uso
 
-1. **Etapa 1 (diseño 2D):** haz clic sobre el lienzo para marcar los puntos de control del logotipo (mínimo 7 para dos curvas cúbicas conectadas). Al colocar un punto ancla sobre el origen $P_0$, el contorno se cierra magnéticamente y se activa el botón para extruir.
-2. **Etapa 2 (motor 3D):** interactúa con el sólido en el espacio mediante los controles visuales o el teclado:
-   - Rotación: teclas `X`, `Y`, `Z` (mantener `Shift` invierte el sentido). `Ctrl+X`, `Ctrl+Y` o `Ctrl+Z` activan el giro automático de cada eje y `Space` pausa o reanuda.
-   - Escalamiento: teclas `+` ($2.0\times$), `-` ($0.5\times$) y `1` ($1.0\times$).
-   - Traslación: flechas de dirección para los ejes $X$ e $Y$; teclas `Q` y `E` para el eje $Z$.
-   - Captura: tecla `P` para registrar el fotograma actual y pasar al posprocesamiento.
-3. **Etapa 3 (posprocesamiento):** observa los tres paneles con la imagen original, la escala de grises y el escalado $2\times$, revisa los pesos calculados en memoria y disco, o presiona el botón de guardado para exportar individualmente o en conjunto.
+### 1. Etapa 1: diseño vectorial 2D y extrusión
+
+Haz clic sobre el lienzo para marcar los puntos de control del logotipo (mínimo 7 para dos curvas cúbicas conectadas). Al colocar un punto ancla sobre el origen $P_0$, el contorno se cierra magnéticamente y se activa el botón para extruir.
+
+<p align="center">
+  <img src="assets/paso1.png" alt="Etapa 1: diseño 2D con curvas de Bézier" width="90%">
+</p>
+
+### 2. Etapa 2: motor 3D y transformaciones geométricas
+
+Interactúa con el sólido en el espacio tridimensional mediante la barra lateral o el teclado:
+
+- **Rotación:** teclas `X`, `Y`, `Z` (mantener `Shift` invierte el sentido). `Ctrl+X`, `Ctrl+Y` o `Ctrl+Z` activan el giro automático de cada eje y `Space` pausa o reanuda.
+- **Escalamiento:** teclas `+` ($2.0\times$), `-` ($0.5\times$) y `1` ($1.0\times$).
+- **Traslación:** flechas de dirección para los ejes $X$ e $Y$; teclas `Q` y `E` para el eje $Z$.
+- **Captura:** tecla `P` para registrar el fotograma actual y pasar al posprocesamiento.
+
+<p align="center">
+  <img src="assets/paso2.png" alt="Etapa 2: motor 3D y matriz modelo 4x4" width="90%">
+</p>
+
+### 3. Etapa 3: posprocesamiento de imagen en mapa de bits
+
+Observa los tres paneles con la imagen original, la escala de grises y el escalado $2\times$, revisa los pesos calculados en memoria y disco, o presiona el botón de guardado para exportar individualmente o en conjunto en formato PNG o BMP.
+
+<p align="center">
+  <img src="assets/paso3.png" alt="Etapa 3: posprocesamiento y filtros de imagen" width="90%">
+</p>
