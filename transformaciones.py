@@ -198,16 +198,19 @@ def ejecutar_paso_transformaciones(
     Muestra el visor 3D animado con controles de teclado y matriz 4x4 en vivo.
     Retorna la captura RGB (H, W, 3) en uint8 al presionar P, o None si se cierra.
     """
+    es_windows = sys.platform.startswith("win")
+    alto_min = 660 if es_windows else 720
+
     es_propia = ventana is None
     if es_propia:
         ctk.set_appearance_mode("light")
         ventana = ctk.CTk()
         ventana.title("Generador de logotipo 3D — Motor de transformaciones")
         ventana.geometry("1320x780")
-        ventana.minsize(1120, 720)
+        ventana.minsize(1120, alto_min)
         ventana.configure(fg_color=COLOR_FONDO)
     else:
-        ventana.minsize(1120, 720)
+        ventana.minsize(1120, alto_min)
 
     estado_base: dict[str, object] = {
         "tx": 0.0,
@@ -250,7 +253,7 @@ def ejecutar_paso_transformaciones(
         border_width=1,
         border_color=COLOR_BORDE,
     )
-    tarjeta_unificada.pack(fill="both", expand=True, padx=16, pady=12)
+    tarjeta_unificada.pack(fill="both", expand=True, padx=16, pady=10 if es_windows else 12)
     tarjeta_unificada.grid_rowconfigure(0, weight=0)
     tarjeta_unificada.grid_rowconfigure(1, weight=1)
     tarjeta_unificada.grid_rowconfigure(2, weight=0)
@@ -259,7 +262,9 @@ def ejecutar_paso_transformaciones(
 
     # Cabecera superior
     cabecera_tarjeta = ctk.CTkFrame(tarjeta_unificada, fg_color="transparent", height=48)
-    cabecera_tarjeta.grid(row=0, column=0, columnspan=2, sticky="ew", padx=16, pady=(10, 4))
+    cabecera_tarjeta.grid(
+        row=0, column=0, columnspan=2, sticky="ew", padx=16, pady=(6, 2) if es_windows else (10, 4)
+    )
     cabecera_tarjeta.grid_propagate(False)
 
     lado_izq = ctk.CTkFrame(cabecera_tarjeta, fg_color="transparent")
@@ -314,6 +319,7 @@ def ejecutar_paso_transformaciones(
     tarjeta_visor.grid(row=1, column=1, sticky="nsew", padx=(0, 14), pady=0)
 
     # Pie con instrucciones de uso
+    pady_pie = (2, 6) if es_windows else (4, 10)
     lbl_ayuda_teclado = ctk.CTkLabel(
         tarjeta_unificada,
         text="Debajo de cada botón se indica su tecla correspondiente",
@@ -321,7 +327,7 @@ def ejecutar_paso_transformaciones(
         text_color=COLOR_TEXTO_SUAVE,
         anchor="center",
     )
-    lbl_ayuda_teclado.grid(row=2, column=0, sticky="ew", padx=(16, 12), pady=(4, 10))
+    lbl_ayuda_teclado.grid(row=2, column=0, sticky="ew", padx=(16, 12), pady=pady_pie)
 
     lbl_sugerencia_camara = ctk.CTkLabel(
         tarjeta_unificada,
@@ -330,7 +336,7 @@ def ejecutar_paso_transformaciones(
         text_color=COLOR_TEXTO_SUAVE,
         anchor="center",
     )
-    lbl_sugerencia_camara.grid(row=2, column=1, sticky="ew", padx=(0, 14), pady=(4, 10))
+    lbl_sugerencia_camara.grid(row=2, column=1, sticky="ew", padx=(0, 14), pady=pady_pie)
 
     # Lienzo Matplotlib del visor 3D
     fig = Figure(figsize=(7.0, 5.4), dpi=100, facecolor=COLOR_TARJETA)
@@ -463,19 +469,47 @@ def ejecutar_paso_transformaciones(
 
         temporizadores_brillo[boton] = ventana.after(170, restaurar)
 
+    # En Windows las fuentes y el escalado DPI consumen más altura vertical;
+    # se compactan ligeramente los controles solo ahí para mantener macOS intacto.
+    tam_titulo_sec = 13 if es_windows else 14
+    pady_titulo_sec = (0, 2) if es_windows else (0, 6)
+    pady_sec_escala = (0, 4) if es_windows else (0, 10)
+    pady_sec_rot = (0, 4) if es_windows else (0, 10)
+    pady_sec_tras = (0, 2) if es_windows else (0, 6)
+    alto_btn_ctrl = 26 if es_windows else 30
+    radio_btn_ctrl = alto_btn_ctrl // 2
+    ancho_btn_paso = 42 if es_windows else 44
+    col_min_paso = 48 if es_windows else 50
+    col_min_val = 40 if es_windows else 42
+    tam_fuente_paso = 13 if es_windows else 14
+    tam_fuente_eje = 12 if es_windows else 13
+    tam_fuente_val = 11 if es_windows else 12
+    tam_badge_esc = 12 if es_windows else 14
+    pady_badge_esc = (1, 0) if es_windows else (4, 0)
+    tam_badge_ctrl = 11 if es_windows else 13
+    pady_badge_ctrl = (1, 0) if es_windows else (3, 0)
+    alto_slider_wrap = 24 if es_windows else 28
+    alto_tick = 14 if es_windows else 16
+    alto_slider = 12 if es_windows else 14
+    pady_slider = 4 if es_windows else 6
+    pady_bloque = 1 if es_windows else 2
+    ancho_btn_auto = 48 if es_windows else 52
+    alto_btn_auto = 22 if es_windows else 28
+    tam_fuente_auto = 10 if es_windows else 12
+
     interior_controles = ctk.CTkFrame(tarjeta_controles, fg_color="transparent")
-    interior_controles.pack(expand=True, fill="x", padx=12, pady=6)
+    interior_controles.pack(expand=True, fill="x", padx=12, pady=2 if es_windows else 6)
 
     # --- Bloque de escalamiento ---
     sec_escala = ctk.CTkFrame(interior_controles, fg_color="transparent")
-    sec_escala.pack(fill="x", pady=(0, 10))
+    sec_escala.pack(fill="x", pady=pady_sec_escala)
 
     ctk.CTkLabel(
         sec_escala,
         text="Escalamiento",
-        font=(FUENTE_SANS, 14, "bold"),
+        font=(FUENTE_SANS, tam_titulo_sec, "bold"),
         text_color=COLOR_TEXTO,
-    ).pack(anchor="center", pady=(0, 6))
+    ).pack(anchor="center", pady=pady_titulo_sec)
 
     fila_escala = ctk.CTkFrame(sec_escala, fg_color="transparent")
     fila_escala.pack(fill="x")
@@ -498,8 +532,8 @@ def ejecutar_paso_transformaciones(
             fila_escala,
             text=etiqueta_e,
             anchor="center",
-            height=30,
-            corner_radius=15,
+            height=alto_btn_ctrl,
+            corner_radius=radio_btn_ctrl,
             fg_color=COLOR_BOTON,
             hover_color=COLOR_BOTON_HOVER,
             text_color=COLOR_TEXTO,
@@ -514,10 +548,10 @@ def ejecutar_paso_transformaciones(
         badge_e = ctk.CTkLabel(
             fila_escala,
             text=tecla_e,
-            font=(FUENTE_MONO, 14, "bold"),
+            font=(FUENTE_MONO, tam_badge_esc, "bold"),
             text_color=COLOR_TEXTO_SUAVE,
         )
-        badge_e.grid(row=1, column=idx_e, pady=(4, 0))
+        badge_e.grid(row=1, column=idx_e, pady=pady_badge_esc)
         badges_escala[valor_e] = badge_e
 
     badge_esc_05 = badges_escala[0.5]
@@ -541,17 +575,17 @@ def ejecutar_paso_transformaciones(
     ) -> dict[str, object]:
         """Crea una fila de control con botones de paso, slider y atajos."""
         bloque = ctk.CTkFrame(parent, fg_color="transparent")
-        bloque.pack(fill="x", pady=2)
+        bloque.pack(fill="x", pady=pady_bloque)
         bloque.grid_columnconfigure(0, weight=0, minsize=20)
-        bloque.grid_columnconfigure(1, weight=0, minsize=50)
+        bloque.grid_columnconfigure(1, weight=0, minsize=col_min_paso)
         bloque.grid_columnconfigure(2, weight=1)
-        bloque.grid_columnconfigure(3, weight=0, minsize=50)
-        bloque.grid_columnconfigure(4, weight=0, minsize=42)
+        bloque.grid_columnconfigure(3, weight=0, minsize=col_min_paso)
+        bloque.grid_columnconfigure(4, weight=0, minsize=col_min_val)
 
         ctk.CTkLabel(
             bloque,
             text=eje,
-            font=(FUENTE_MONO, 13, "bold"),
+            font=(FUENTE_MONO, tam_fuente_eje, "bold"),
             text_color=color_eje,
         ).grid(row=0, column=0, padx=(0, 4))
 
@@ -562,10 +596,10 @@ def ejecutar_paso_transformaciones(
         btn_menos = ctk.CTkButton(
             bloque,
             text="−",
-            font=(FUENTE_SANS, 14, "bold"),
-            width=44,
-            height=30,
-            corner_radius=15,
+            font=(FUENTE_SANS, tam_fuente_paso, "bold"),
+            width=ancho_btn_paso,
+            height=alto_btn_ctrl,
+            corner_radius=radio_btn_ctrl,
             fg_color="#F8FAFC",
             text_color=COLOR_TEXTO,
             hover_color=COLOR_ACENTO_SUAVE,
@@ -575,10 +609,10 @@ def ejecutar_paso_transformaciones(
         )
         btn_menos.grid(row=0, column=1)
 
-        slider_wrap = ctk.CTkFrame(bloque, fg_color="transparent", height=28)
+        slider_wrap = ctk.CTkFrame(bloque, fg_color="transparent", height=alto_slider_wrap)
         slider_wrap.grid(row=0, column=2, sticky="ew", padx=6)
 
-        tick = ctk.CTkFrame(slider_wrap, fg_color="#CBD5E1", width=2, height=16, corner_radius=1)
+        tick = ctk.CTkFrame(slider_wrap, fg_color="#CBD5E1", width=2, height=alto_tick, corner_radius=1)
         tick.place(relx=0.5, rely=0.5, anchor="center")
 
         n_pasos = max(1, int(round((max_val - min_val) / paso)))
@@ -591,11 +625,11 @@ def ejecutar_paso_transformaciones(
             progress_color="#EDF2F7",
             button_color=COLOR_ACENTO,
             button_hover_color=COLOR_ACENTO_HOVER,
-            height=14,
+            height=alto_slider,
             command=on_change,
         )
         slider.set(init_val)
-        slider.pack(fill="x", expand=True, pady=6)
+        slider.pack(fill="x", expand=True, pady=pady_slider)
         # Colocar el tick detrás del slider y reenviar eventos de ratón si se toca directamente
         tick.lower()
 
@@ -618,10 +652,10 @@ def ejecutar_paso_transformaciones(
         btn_mas = ctk.CTkButton(
             bloque,
             text="+",
-            font=(FUENTE_SANS, 14, "bold"),
-            width=44,
-            height=30,
-            corner_radius=15,
+            font=(FUENTE_SANS, tam_fuente_paso, "bold"),
+            width=ancho_btn_paso,
+            height=alto_btn_ctrl,
+            corner_radius=radio_btn_ctrl,
             fg_color="#F8FAFC",
             text_color=COLOR_TEXTO,
             hover_color=COLOR_ACENTO_SUAVE,
@@ -635,7 +669,7 @@ def ejecutar_paso_transformaciones(
         lbl_val = ctk.CTkLabel(
             bloque,
             text=txt_init,
-            font=(FUENTE_MONO, 12, "bold"),
+            font=(FUENTE_MONO, tam_fuente_val, "bold"),
             text_color=COLOR_TEXTO,
             anchor="e",
         )
@@ -645,10 +679,10 @@ def ejecutar_paso_transformaciones(
         badge_menos = ctk.CTkLabel(
             bloque,
             text=tecla_menos,
-            font=(FUENTE_MONO, 13, "bold"),
+            font=(FUENTE_MONO, tam_badge_ctrl, "bold"),
             text_color=COLOR_TEXTO_SUAVE,
         )
-        badge_menos.grid(row=1, column=1, pady=(3, 0))
+        badge_menos.grid(row=1, column=1, pady=pady_badge_ctrl)
 
         # Botón para activar o pausar el giro automático
         btn_auto = None
@@ -656,10 +690,10 @@ def ejecutar_paso_transformaciones(
             btn_auto = ctk.CTkButton(
                 bloque,
                 text="▶",
-                width=52,
-                height=28,
-                corner_radius=14,
-                font=(FUENTE_SANS, 12, "bold"),
+                width=ancho_btn_auto,
+                height=alto_btn_auto,
+                corner_radius=alto_btn_auto // 2,
+                font=(FUENTE_SANS, tam_fuente_auto, "bold"),
                 fg_color="#F8FAFC",
                 text_color=COLOR_TEXTO_SUAVE,
                 hover_color=COLOR_ACENTO_SUAVE,
@@ -667,15 +701,15 @@ def ejecutar_paso_transformaciones(
                 border_color=COLOR_BORDE,
                 command=on_auto_toggle,
             )
-            btn_auto.grid(row=1, column=2, pady=(3, 0))
+            btn_auto.grid(row=1, column=2, pady=pady_badge_ctrl)
 
         badge_mas = ctk.CTkLabel(
             bloque,
             text=tecla_mas,
-            font=(FUENTE_MONO, 13, "bold"),
+            font=(FUENTE_MONO, tam_badge_ctrl, "bold"),
             text_color=COLOR_TEXTO_SUAVE,
         )
-        badge_mas.grid(row=1, column=3, pady=(3, 0))
+        badge_mas.grid(row=1, column=3, pady=pady_badge_ctrl)
 
         return {
             "slider": slider,
@@ -689,14 +723,14 @@ def ejecutar_paso_transformaciones(
 
     # --- Bloque de rotación ---
     sec_rot = ctk.CTkFrame(interior_controles, fg_color="transparent")
-    sec_rot.pack(fill="x", pady=(0, 10))
+    sec_rot.pack(fill="x", pady=pady_sec_rot)
 
     ctk.CTkLabel(
         sec_rot,
         text="Rotación",
-        font=(FUENTE_SANS, 14, "bold"),
+        font=(FUENTE_SANS, tam_titulo_sec, "bold"),
         text_color=COLOR_TEXTO,
-    ).pack(anchor="center", pady=(0, 6))
+    ).pack(anchor="center", pady=pady_titulo_sec)
 
     def toggle_auto_eje(clave_auto: str):
         estado[clave_auto] = not estado.get(clave_auto, False)
@@ -759,14 +793,14 @@ def ejecutar_paso_transformaciones(
 
     # --- Bloque de traslación ---
     sec_tras = ctk.CTkFrame(interior_controles, fg_color="transparent")
-    sec_tras.pack(fill="x", pady=(0, 6))
+    sec_tras.pack(fill="x", pady=pady_sec_tras)
 
     ctk.CTkLabel(
         sec_tras,
         text="Traslación",
-        font=(FUENTE_SANS, 14, "bold"),
+        font=(FUENTE_SANS, tam_titulo_sec, "bold"),
         text_color=COLOR_TEXTO,
-    ).pack(anchor="center", pady=(0, 6))
+    ).pack(anchor="center", pady=pady_titulo_sec)
 
     def al_mover_tras(clave: str, valor: float):
         estado[clave] = float(np.clip(valor, -3.6, 3.6))

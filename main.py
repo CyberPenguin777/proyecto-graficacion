@@ -70,7 +70,7 @@ def main():
     ventana = ctk.CTk()
     ventana.title("Proyecto final — Generador de logotipo 3D")
     ventana.geometry("1280x780")
-    ventana.minsize(1120, 720)
+    ventana.minsize(1120, 660 if sys.platform.startswith("win") else 720)
     ventana.configure(fg_color="#FAFAFC")
     _maximizar_ventana(ventana)
 
