@@ -689,7 +689,7 @@ def ejecutar_paso_transformaciones(
         if on_auto_toggle is not None:
             btn_auto = ctk.CTkButton(
                 bloque,
-                text="▶",
+                text="▷",
                 width=ancho_btn_auto,
                 height=alto_btn_auto,
                 corner_radius=alto_btn_auto // 2,
@@ -751,7 +751,7 @@ def ejecutar_paso_transformaciones(
             btn_a = ctrl["btn_auto"]
             if esta_activo:
                 btn_a.configure(
-                    text="⏸",
+                    text="II",
                     fg_color=col_act,
                     text_color="#FFFFFF",
                     hover_color=col_act,
@@ -759,7 +759,7 @@ def ejecutar_paso_transformaciones(
                 )
             else:
                 btn_a.configure(
-                    text="▶",
+                    text="▷",
                     fg_color="#F8FAFC",
                     text_color=COLOR_TEXTO_SUAVE,
                     hover_color=COLOR_ACENTO_SUAVE,
