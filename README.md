@@ -1,8 +1,6 @@
-# Generador de logotipo 3D animado y posprocesado
+# Diseño de un logotipo en 3D
 
-Aplicación interactiva desarrollada en Python para el diseño vectorial de figuras con curvas de Bézier, extrusión a malla tridimensional, transformaciones geométricas mediante matrices homogéneas $4 \times 4$ y posprocesamiento de imagen en mapas de bits.
-
-Todo el procesamiento matricial y espacial opera directamente sobre arreglos de NumPy, sin recurrir a funciones automáticas de dibujo ni operaciones de OpenCV para las transformaciones o los filtros.
+El usuario dibuja el contorno con curvas de Bézier y le da profundidad mediante extrusión. Al girar la figura puede elegir una vista para exportarla como imagen y comparar el efecto de los filtros. Los cálculos se realizan con arreglos de NumPy.
 
 ## Datos del proyecto
 
@@ -15,7 +13,6 @@ Todo el procesamiento matricial y espacial opera directamente sobre arreglos de 
 ## Enlaces
 
 - **Video de demostración:** [Ver en Google Drive](https://drive.google.com/drive/folders/1ksGTBEdb8gSrcK1RidxOHbJgvNIVGVBR?usp=sharing)
-- **Repositorio:** [PurplePenguin777/Proyecto-final-de-graficaci-n](https://github.com/PurplePenguin777/Proyecto-final-de-graficaci-n)
 
 ## Estructura del proyecto
 
@@ -42,7 +39,7 @@ python3 main.py
 
 ## Flujo de uso
 
-### 1. Etapa 1: diseño vectorial 2D y extrusión
+### Diseño vectorial 2D y extrusión
 
 Haz clic sobre el lienzo para marcar los puntos de control del logotipo (mínimo 7 para dos curvas cúbicas conectadas). Al colocar un punto ancla sobre el origen $P_0$, el contorno se cierra magnéticamente y se activa el botón para extruir.
 
@@ -50,20 +47,20 @@ Haz clic sobre el lienzo para marcar los puntos de control del logotipo (mínimo
   <img src="assets/paso1.png" alt="Etapa 1: diseño 2D con curvas de Bézier" width="90%">
 </p>
 
-### 2. Etapa 2: motor 3D y transformaciones geométricas
+### Motor 3D y transformaciones geométricas
 
 Interactúa con el sólido en el espacio tridimensional mediante la barra lateral o el teclado:
 
 - **Rotación:** teclas `X`, `Y`, `Z` (mantener `Shift` invierte el sentido). `Ctrl+X`, `Ctrl+Y` o `Ctrl+Z` activan el giro automático de cada eje y `Space` pausa o reanuda.
 - **Escalamiento:** teclas `+` ($2.0\times$), `-` ($0.5\times$) y `1` ($1.0\times$).
-- **Traslación:** flechas de dirección para los ejes $X$ e $Y$; teclas `Q` y `E` para el eje $Z$.
+- **Traslación:** flechas de dirección para los ejes $X$ e $Y$. Teclas `Q` y `E` para el eje $Z$.
 - **Captura:** tecla `P` para registrar el fotograma actual y pasar al posprocesamiento.
 
 <p align="center">
   <img src="assets/paso2.png" alt="Etapa 2: motor 3D y matriz modelo 4x4" width="90%">
 </p>
 
-### 3. Etapa 3: posprocesamiento de imagen en mapa de bits
+### Posprocesamiento de imagen en mapa de bits
 
 Observa los tres paneles con la imagen original, la escala de grises y el escalado $2\times$, revisa los pesos calculados en memoria y disco, o presiona el botón de guardado para exportar individualmente o en conjunto en formato PNG o BMP.
 
